@@ -51,7 +51,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape'}))",
+                null);
+        } else {
+            super.onBackPressed();
+        }
     }
 }
