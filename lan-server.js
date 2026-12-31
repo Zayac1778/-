@@ -66,14 +66,15 @@ function handleMessage(client, data) {
       yaw: clamp(message.yaw, -Math.PI * 4, Math.PI * 4),
       hp: clamp(message.hp, 0, 10000)
     });
-  } else if (message.type === 'action' && ['attack', 'heavy'].includes(message.action)) {
+  } else if (message.type === 'action' && ['attack', 'heavy', 'shoot'].includes(message.action)) {
     broadcast(client, {
       type: 'action',
       id: client.id,
       action: message.action,
       x: clamp(message.x, -100, 100),
       z: clamp(message.z, -125, 100),
-      yaw: clamp(message.yaw, -Math.PI * 4, Math.PI * 4)
+      yaw: clamp(message.yaw, -Math.PI * 4, Math.PI * 4),
+      ...(message.action === 'shoot' ? { gun: ['pistol', 'rifle', 'shotgun'].includes(message.gun) ? message.gun : 'rifle' } : {})
     });
   }
 }

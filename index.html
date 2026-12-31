@@ -18,19 +18,33 @@
 #quest{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:9px 15px;min-width:min(380px,42vw);text-align:center;font-size:12px}.boss{position:absolute;top:65px;left:50%;transform:translateX(-50%);width:min(500px,60vw);padding:8px 12px;text-align:center;display:none}.boss .bar{height:12px}.boss .bar i{background:linear-gradient(90deg,#7f1d1d,#ef4444,#c084fc)}
 #interact{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);padding:9px 16px;display:none;font-weight:800;text-shadow:0 0 14px #a855f7}
 #hotbar{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px}.key-btn{position:relative;min-width:52px;height:52px;border-radius:10px;border:1px solid #c084fc77;background:#160c28e8;font-size:18px}.key-btn small{position:absolute;right:4px;bottom:2px;font-size:9px;color:#d8b4fe}
-#mobile{display:none;pointer-events:none}.joy{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:140px;height:140px;border:2px solid #a855f766;border-radius:50%;background:#0c071866;pointer-events:auto;touch-action:none}.knob{position:absolute;width:56px;height:56px;left:40px;top:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8b4fe,#6d28d9);box-shadow:0 0 20px #a855f7;pointer-events:none}.touch-actions{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,48px);gap:5px;pointer-events:auto;transform:scale(var(--touch-scale));transform-origin:bottom right}.touch-actions button{width:48px;height:48px;border-radius:50%;font-size:16px;padding:2px}.touch-actions .attack{width:64px;height:64px;grid-column:4;grid-row:1/span 2;background:linear-gradient(135deg,#9333ea,#be185d)}#touch-camera{position:absolute;inset:20% 28% 28% 26%;pointer-events:auto;touch-action:none}
+#mobile{display:none;pointer-events:none}.joy{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:132px;height:132px;border:2px solid #a855f766;border-radius:50%;background:#0c071866;pointer-events:auto;touch-action:none}.knob{position:absolute;width:54px;height:54px;left:37px;top:37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8b4fe,#6d28d9);box-shadow:0 0 20px #a855f7;pointer-events:none}.touch-actions{position:fixed;inset:0;pointer-events:none;transform:none}.touch-actions button{position:absolute;left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(var(--touch-scale));width:58px;height:58px;border-radius:50%;font-size:16px;padding:0;pointer-events:auto;touch-action:none;background:linear-gradient(145deg,#201238dc,#0b071be8);border:1px solid #d8b4feaa;box-shadow:0 5px 16px #0009,0 0 14px #a855f744}.touch-actions button .icon{width:25px;height:25px}.touch-actions .attack{width:76px;height:76px;background:linear-gradient(135deg,#9333ea,#be185d);box-shadow:0 0 22px #a855f799}.touch-actions .attack .icon{width:34px;height:34px}.touch-actions.layout-edit button{outline:2px dashed #fbbf24;cursor:move}.touch-actions.layout-edit:after{content:'Перетаскивайте кнопки · нажмите «Готово»';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:9px 14px;background:#080611dd;border:1px solid #fbbf24;border-radius:10px;font-size:12px;white-space:nowrap;color:#fef3c7}.icon{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.crosshair{position:fixed;z-index:2;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.crosshair:before,.crosshair:after{content:'';position:absolute;background:#fff;box-shadow:0 0 4px #000}.crosshair:before{width:2px;height:16px;left:7px}.crosshair:after{height:2px;width:16px;top:7px}.ammo{position:absolute;right:20px;bottom:82px;padding:8px 12px;font-size:13px;font-weight:800;display:none}.ammo.show{display:block}#touch-camera{position:absolute;inset:16% 25% 24% 24%;pointer-events:auto;touch-action:none}
+#orientation-warning{display:none;position:fixed;z-index:30;inset:0;background:#090611;color:#f3e8ff;place-items:center;text-align:center;padding:24px;font-weight:800}
 #menu{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 38%,#6b21a844,transparent 45%),linear-gradient(#08051299,#080512e8)}#menu.hidden,.modal.hidden{display:none}#menu-card{width:min(520px,96vw);max-height:94vh;overflow:auto;padding:clamp(20px,4vw,38px);text-align:center}.title{font-size:clamp(40px,7vw,76px);font-weight:950;line-height:.86;letter-spacing:-.05em;text-shadow:0 0 26px #9333ea;margin:10px 0 14px}.title span{color:#c084fc}.menu-desc{color:#d8c9ef;line-height:1.5;font-size:13px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.menu-grid button{min-height:46px}.menu-grid .primary{grid-column:1/-1}
 .modal{position:fixed;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;padding:14px;background:#000b;backdrop-filter:blur(8px)}.modal-card{width:min(760px,96vw);max-height:90vh;overflow:auto;padding:16px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #a855f733;padding-bottom:10px;margin-bottom:12px}.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:12px}.tabs button{white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.item{padding:12px;background:#100a1d;border:1px solid #a855f744;border-radius:10px}.item h3{margin:0 0 5px;font-size:14px}.item p{margin:0 0 9px;font-size:11px;color:#c4b5d9;line-height:1.45}.modal input,.modal select{background:#100a1d;border:1px solid #a855f766;color:white;border-radius:8px;padding:9px;max-width:100%}
 #toast{position:fixed;z-index:12;top:18%;left:50%;transform:translateX(-50%);padding:11px 18px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;font-weight:800;max-width:90vw}#toast.show{opacity:1}.dmg{position:fixed;z-index:4;pointer-events:none;font-weight:900;text-shadow:0 2px 6px #000;animation:float .8s forwards}@keyframes float{to{transform:translateY(-35px);opacity:0}}
 #death{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#000c}#death .panel{padding:28px;text-align:center}
-@media(pointer:coarse),(max-width:850px){#mobile{display:block}#hotbar{display:none}#status{width:min(230px,54vw)}#quest{top:125px;min-width:0;width:min(65vw,320px)}#top-right{top:8px}#top-right .btn{padding:6px 8px}.boss{top:75px}}
-@media(max-width:560px){#status{width:170px;padding:8px}.small{font-size:9px}#quest{top:125px;font-size:10px}.joy{width:120px;height:120px}.knob{width:50px;height:50px;left:33px;top:33px}.touch-actions{grid-template-columns:repeat(4,43px);gap:4px}.touch-actions button{width:43px;height:43px;font-size:14px}.touch-actions .attack{width:58px;height:58px}}
-@media(orientation:portrait) and (max-width:650px){#quest{top:125px}#top-right{max-width:34vw}.modal-card{max-height:84vh}}
-body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.left-handed .touch-actions{right:auto;left:max(16px,env(safe-area-inset-left));transform-origin:bottom left}body.left-handed #touch-camera{inset:20% 26% 28% 28%}
+@media(pointer:coarse),(max-width:850px){#mobile{display:block}#hotbar{display:none}#status{width:min(215px,42vw);padding:8px}#status .bar{height:7px;margin:2px 0 4px}#quest{top:12px;left:50%;min-width:0;width:min(36vw,300px);font-size:10px}#top-right{top:8px}#top-right>.panel{display:none}.hud-buttons{display:flex;position:absolute;right:0;top:0}.hud-buttons .btn{padding:9px}.boss{top:54px}}
+@media(max-width:560px){#status{width:164px;padding:7px}.small{font-size:9px}#status .small{font-size:8px}.joy{width:114px;height:114px}.knob{width:48px;height:48px;left:31px;top:31px}.touch-actions button{width:52px;height:52px}.touch-actions .attack{width:68px;height:68px}#quest{width:34vw;font-size:9px}.modal-card{max-height:84vh}}
+@media(orientation:portrait) and (max-width:850px){#orientation-warning{display:grid}#hud,#menu,.modal,#death,#toast{visibility:hidden}}
+body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.left-handed .touch-actions button{left:calc(100% - var(--bx))}
+#crosshair{display:none}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="icon-sword" viewBox="0 0 24 24"><path d="m14 4 6-2-2 6-9 9-4-4 9-9Z"/><path d="m5 13 6 6M3 21l4-4"/></symbol>
+  <symbol id="icon-gun" viewBox="0 0 24 24"><path d="M3 8h12l3 3h3v4h-6l-2-2H9l-1 5H5l.5-5H3z"/><path d="M15 8V5h3v3M10 13v2"/></symbol>
+  <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+  <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"/></symbol>
+  <symbol id="icon-jump" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6M5 21h14"/></symbol>
+  <symbol id="icon-reload" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="icon-shadow" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-4 15v3h8v-3a8 8 0 0 0-4-15Z"/><path d="M9 11a3 3 0 0 1 6 0"/></symbol>
+</svg>
 <canvas id="game"></canvas>
+<div class="crosshair" id="crosshair" aria-hidden="true"></div>
+<div id="ammo" class="ammo panel"><span id="weapon-name">Пистолет</span> · <span id="ammo-count">12 / 48</span></div>
 <div id="hud">
   <section id="status" class="panel interactive">
     <div class="row"><b>ПОВЕЛИТЕЛЬ • <span id="rank">E</span></b><span class="small">Ур. <span id="level">1</span> · <span id="gold">50</span> ◈</span></div>
@@ -45,26 +59,34 @@ body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.
   <div id="boss" class="boss panel"><b id="boss-name">Рыцарь Крови Игрис</b><div class="bar"><i id="boss-bar"></i></div></div>
   <div id="top-right" class="interactive">
     <div class="panel" style="padding:4px"><canvas id="minimap" width="140" height="140" style="width:100px;height:100px;border-radius:50%"></canvas></div>
-    <div class="hud-buttons"><button class="btn alt" data-open="inventory">🎒</button><button class="btn alt" data-open="map">🗺</button><button class="btn alt" data-open="settings">⚙</button><button class="btn alt" id="save">💾</button></div>
+    <div class="hud-buttons"><button class="btn alt" id="open-quick-menu" aria-label="Игровое меню"><svg class="icon"><use href="#icon-menu"/></svg></button></div>
   </div>
   <div id="interact" class="panel"></div>
   <div id="hotbar" class="panel interactive">
-    <button class="key-btn" data-action="skill1">⚡<small>1</small></button><button class="key-btn" data-action="skill2">🌀<small>2</small></button><button class="key-btn" data-action="skill3">✦<small>3</small></button><button class="key-btn" data-action="arise">👻<small>R</small></button><button class="key-btn" data-action="attack">⚔<small>ЛКМ</small></button><button class="key-btn" data-action="heavy">🔥<small>ПКМ</small></button><button class="key-btn" data-action="potion">🧪<small>H</small></button><button class="key-btn" data-action="army">👥<small>T</small></button><button class="key-btn" data-hold="block">🛡<small>Q</small></button>
+    <button class="key-btn" data-action="skill-cycle" title="Навык">✦<small>1</small></button><button class="key-btn" data-action="fire" title="Огонь">⌖<small>ЛКМ</small></button><button class="key-btn" data-action="interact" title="Действие">E<small>E</small></button><button class="key-btn" data-action="reload" title="Перезарядка">⟳<small>R</small></button><button class="key-btn" data-open="inventory" title="Инвентарь">▤<small>I</small></button>
   </div>
   <div id="mobile">
     <div class="joy" id="joystick"><div class="knob" id="knob"></div></div><div id="touch-camera"></div>
     <div class="touch-actions">
-      <button class="btn" data-action="skill1" title="Рывок">⚡</button><button class="btn" data-action="skill2" title="Удар тьмы">🌀</button><button class="btn" data-action="skill3" title="Снаряд">✦</button><button class="btn" data-action="army" title="Армия">👥</button>
-      <button class="btn" data-action="jump" title="Прыжок">⬆</button><button class="btn" data-action="dodge" title="Уклонение">💨</button><button class="btn" data-hold="block" title="Блок">🛡</button><button class="btn attack" data-action="attack" title="Атака">⚔</button>
-      <button class="btn" data-action="interact" title="Взаимодействие">E</button><button class="btn" data-action="potion" title="Зелье">🧪</button><button class="btn" data-action="arise" title="Восстань">👻</button><button class="btn" data-action="heavy" title="Тяжёлая атака">🔥</button>
+      <button class="btn" data-action="skill-cycle" data-mobile="skill" title="Навык"><svg class="icon"><use href="#icon-bolt"/></svg></button>
+      <button class="btn" data-action="interact" data-mobile="interact" title="Действие"><svg class="icon"><use href="#icon-target"/></svg></button>
+      <button class="btn" data-action="jump" data-mobile="jump" title="Прыжок"><svg class="icon"><use href="#icon-jump"/></svg></button>
+      <button class="btn attack" data-action="fire" data-mobile="fire" title="Огонь"><svg class="icon"><use href="#icon-gun"/></svg></button>
     </div>
   </div>
 </div>
+<div id="orientation-warning"><div>↻<br>Поверните устройство горизонтально</div></div>
 <div id="menu">
   <div id="menu-card" class="panel">
     <div style="color:#38bdf8;font-size:10px;letter-spacing:.2em">СИСТЕМА • ПРОБУЖДЕНИЕ</div>
     <h1 class="title">ПОВЕЛИТЕЛЬ<br><span>ТЕНЕЙ</span></h1>
     <p class="menu-desc">Исследуй земли охотников, выживай в дикой природе, собирай снаряжение и подчини павших врагов своей теневой армии. Одиночное прохождение + PvP по локальной сети.</p>
+    <label class="small" for="mode-select">РЕЖИМ ИГРЫ</label>
+    <select id="mode-select" class="btn alt" style="width:100%;margin-top:6px">
+      <option value="story">Сюжет · охотник</option><option value="tdm">Арена · боты</option>
+      <option value="ffa">Свободный бой · боты</option><option value="survival">Выживание · волны врагов</option>
+      <option value="lan">PvP · локальная сеть</option>
+    </select>
     <div class="menu-grid">
       <button id="new-game" class="btn primary">НОВАЯ ИГРА</button><button id="continue" class="btn alt">ПРОДОЛЖИТЬ</button>
       <button id="resume" class="btn alt primary" style="display:none">ВОЗОБНОВИТЬ</button>
@@ -99,16 +121,23 @@ body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.
     <label class="item">Чувствительность камеры<input id="sens" type="range" min=".3" max="2.5" step=".1"></label>
     <label class="item">Размер сенсорных кнопок<input id="touch-size" type="range" min=".75" max="1.4" step=".05"></label>
     <label class="item">Управление левой рукой<input id="left-hand" type="checkbox"></label>
+    <label class="item">Лимит кадров<select id="fps-limit"><option value="30">30 FPS · экономия</option><option value="60">60 FPS</option></select></label>
     <label class="item">Назначить атаку<input data-remap="attack" placeholder="ЛКМ / Enter"></label>
     <label class="item">Назначить уклонение<input data-remap="dodge" placeholder="Shift"></label>
     <label class="item">Звук<input id="mute" type="checkbox"></label>
   </div>
   <p class="small">Для переназначения клавиши нажмите поле и затем нужную клавишу.</p>
+  <div class="row"><button class="btn alt" id="layout-edit">РАССТАВИТЬ КНОПКИ</button><button class="btn alt" id="layout-reset">СБРОСИТЬ РАСКЛАДКУ</button></div>
+  <p id="layout-hint" class="small">В режиме расстановки перетаскивайте экранные кнопки по экрану.</p>
   <button class="btn" data-close>ГОТОВО</button>
+</div></div>
+<div id="quick-menu" class="modal hidden"><div class="modal-card panel" style="max-width:360px">
+  <div class="modal-head"><b>Игровое меню</b><button class="btn alt" data-close>✕</button></div>
+  <div class="grid"><button class="btn" data-open="inventory">Инвентарь</button><button class="btn alt" data-open="map">Карта</button><button class="btn alt" data-open="settings">Настройки</button><button class="btn alt" id="quick-save">Сохранить</button><button class="btn alt" id="quick-resume">Продолжить</button></div>
 </div></div>
 <div id="controls-modal" class="modal hidden"><div class="modal-card panel" style="max-width:520px">
   <div class="modal-head"><b>Управление</b><button class="btn alt" data-close>✕</button></div>
-  <p>WASD — движение · мышь — камера · ЛКМ — атака · ПКМ/F — сильная атака · Q — блок · Space — прыжок · Shift — уклонение · E — взаимодействие · R — извлечь тень · T — армия · 1–3 — навыки · H — зелье · I/Tab — инвентарь · Esc — меню.</p>
+  <p>WASD — движение · мышь/свайп — обзор · ЛКМ/кнопка огня — выстрел (в сюжете атака) · ПКМ — прицел · R — перезарядка · колесо/кнопка навыка — смена оружия · E — взаимодействие · X — извлечение тени · Space — прыжок · Shift — уклонение · Esc — меню.</p>
   <p>На телефоне: левый джойстик, свайп справа для камеры, кнопки действий справа. Поддерживаются Bluetooth-геймпады.</p>
 </div></div>
 <div id="map-modal" class="modal hidden"><div class="modal-card panel" style="max-width:560px">
