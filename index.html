@@ -70,11 +70,23 @@ body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.
       <button id="resume" class="btn alt primary" style="display:none">ВОЗОБНОВИТЬ</button>
       <button id="menu-settings" class="btn alt">НАСТРОЙКИ</button><button id="menu-controls" class="btn alt">УПРАВЛЕНИЕ</button>
       <button id="menu-lan" class="btn alt primary">⚔ PvP ПО ЛОКАЛЬНОЙ СЕТИ</button>
+      <button id="menu-privacy" class="btn alt primary">🔒 КОНФИДЕНЦИАЛЬНОСТЬ И ДАННЫЕ</button>
       <button id="fullscreen" class="btn alt primary">⛶ ПОЛНЫЙ ЭКРАН</button>
     </div>
     <p class="small" style="margin-bottom:0">Клавиатура + мышь · сенсорное управление · геймпад</p>
   </div>
 </div>
+<div id="privacy-modal" class="modal hidden"><div class="modal-card panel" style="max-width:600px">
+  <div class="modal-head"><b>Конфиденциальность и данные</b><button class="btn alt" data-close>✕</button></div>
+  <div class="item">
+    <h3>Какие данные использует игра</h3>
+    <p>Аккаунт не нужен. Игра не собирает имя, контакты, геолокацию, рекламный идентификатор и не использует аналитику. У приложения нет разрешений на камеру, микрофон, контакты или местоположение.</p>
+    <p>Прогресс, настройки и выбранные клавиши хранятся локально на устройстве в WebView LocalStorage. Резервное копирование Android отключено. Данные можно удалить кнопкой ниже или удалив приложение.</p>
+    <p>Для первой загрузки Three.js игра обращается к CDN по HTTPS. CDN видит обычные технические данные сетевого запроса, включая IP-адрес. В режиме LAN-PvP псевдоним, позиция, здоровье и события боя передаются указанному вами серверу в частной сети. LAN-соединение не шифруется TLS: используйте только доверенную Wi‑Fi сеть. Сервер держит состояние игроков в памяти и не сохраняет его на диск.</p>
+    <p>Разработчик не получает игровой прогресс и не передаёт данные рекламным или аналитическим сервисам. Изменения этой политики будут опубликованы вместе с новой версией игры.</p>
+  </div>
+  <button id="delete-save" class="btn alt" style="margin-top:10px">УДАЛИТЬ ЛОКАЛЬНОЕ СОХРАНЕНИЕ</button>
+</div></div>
 <div id="inventory" class="modal hidden"><div class="modal-card panel">
   <div class="modal-head"><div><div class="small">СИСТЕМА ПОВЕЛИТЕЛЯ</div><b>Персонаж, снаряжение и ресурсы</b></div><button class="btn alt" data-close>✕</button></div>
   <div class="tabs"><button class="btn" data-tab="gear">Снаряжение</button><button class="btn alt" data-tab="items">Инвентарь</button><button class="btn alt" data-tab="skills">Навыки</button><button class="btn alt" data-tab="shadows">Тени</button><button class="btn alt" data-tab="craft">Создание</button></div><div id="inventory-content"></div>
@@ -113,6 +125,27 @@ body.left-handed .joy{left:auto;right:max(22px,env(safe-area-inset-right))}body.
 </div></div>
 <div id="death"><div class="panel"><h2>ВЫ ПАЛИ В БОЮ</h2><p>Охотники вернулись к лагерю.</p><button id="respawn" class="btn">ВОЗРОДИТЬСЯ</button></div></div>
 <div id="toast" class="panel"></div>
+<script>
+  document.getElementById('menu-privacy').onclick = () => document.getElementById('privacy-modal').classList.remove('hidden');
+  document.querySelectorAll('#privacy-modal [data-close]').forEach(button => button.onclick = () => document.getElementById('privacy-modal').classList.add('hidden'));
+  document.getElementById('delete-save').onclick = () => {
+    try {
+      localStorage.removeItem('shadow-monarch-rpg-v3');
+      document.getElementById('continue').disabled = true;
+      document.getElementById('privacy-modal').classList.add('hidden');
+      const toast = document.getElementById('toast');
+      toast.textContent = 'Локальное сохранение удалено';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    } catch (error) {
+      console.error('Could not delete local save', error);
+      const toast = document.getElementById('toast');
+      toast.textContent = 'Не удалось удалить локальное сохранение';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  };
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'}"></script>
 <script src="game.js"></script>
 </body>

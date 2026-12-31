@@ -417,7 +417,8 @@
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>toggleModal(b.dataset.open==='map'?'map-modal':b.dataset.open));
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hidden'));
   document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden');}));
-  $('menu-settings').onclick=()=>toggleModal('settings',true);$('menu-controls').onclick=()=>toggleModal('controls-modal',true);$('menu-lan').onclick=()=>toggleModal('lan-modal',true);
+  $('menu-settings').onclick=()=>toggleModal('settings',true);$('menu-controls').onclick=()=>toggleModal('controls-modal',true);$('menu-lan').onclick=()=>toggleModal('lan-modal',true);$('menu-privacy').onclick=()=>toggleModal('privacy-modal',true);
+  $('delete-save').onclick=()=>{try{localStorage.removeItem(SAVE_KEY);saved=null;$('continue').disabled=true;addToast('Локальное сохранение удалено','#4ade80');}catch(e){console.error('Не удалось удалить сохранение',e);addToast('Не удалось удалить сохранение','#f87171');}};
   $('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){addToast('Полный экран не поддерживается браузером');}};
   $('new-game').onclick=()=>{
     try{localStorage.removeItem(SAVE_KEY);}catch(e){}
@@ -565,7 +566,17 @@
     send(data){if(this.socket?.readyState===WebSocket.OPEN)this.socket.send(JSON.stringify({...data,room:this.room,id:this.id,name:'Охотник '+this.id}));},
     connect(){
       const address=$('lan-address').value.trim().replace(/^ws:\/\//,'').replace(/\/$/,'');if(!address){addToast('Введите IP компьютера');return;}
-      try{this.room=$('lan-room').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16)||'HUNTERS';$('lan-room').value=this.room;this.socket=new WebSocket(`ws://${address}/`);$('lan-status').textContent='Подключение…';
+      const match=address.match(/^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?$/);
+      if(!match){addToast('Укажите IPv4 компьютера в частной сети, например 192.168.1.10:8080','#f87171');return;}
+      const octets=match[1].split('.').map(Number),port=Number(match[2]||8080);
+      const privateAddress=octets.every(n=>n>=0&&n<=255)&&(
+        octets[0]===10 ||
+        (octets[0]===172&&octets[1]>=16&&octets[1]<=31) ||
+        (octets[0]===192&&octets[1]===168) ||
+        (octets[0]===127&&octets[1]===0&&octets[2]===0&&octets[3]===1)
+      );
+      if(!privateAddress||port<1||port>65535){addToast('Разрешён только адрес устройства в частной LAN-сети','#f87171');return;}
+      try{this.room=$('lan-room').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16)||'HUNTERS';$('lan-room').value=this.room;this.socket=new WebSocket(`ws://${match[1]}:${port}/`);$('lan-status').textContent='Подключение…';
         this.socket.onopen=()=>{this.send({type:'join'});$('lan-status').textContent=`В комнате ${this.room}`;addToast('Подключено к LAN-арене','#38d3f8');};
         this.socket.onmessage=e=>{let msg;try{msg=JSON.parse(e.data);}catch{return;}if(msg.id===this.id)return;
           if(msg.type==='state'){remotePlayers.set(msg.id,{id:msg.id,name:msg.name||'Охотник',x:+msg.x||0,z:+msg.z||0,yaw:+msg.yaw||0,hp:+msg.hp||100});syncRemotePlayers();}
